@@ -1,0 +1,30 @@
+1 ICON "kecks-replay.ico"
+1 24 "app.manifest"
+1 VERSIONINFO
+FILEVERSION 2,1,0,0
+PRODUCTVERSION 2,1,0,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x40004L
+FILETYPE 0x1L
+FILESUBTYPE 0x0L
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040704b0"
+    BEGIN
+      VALUE "CompanyName", "KecksKruemmel"
+      VALUE "FileDescription", "Kecks Replay Setup"
+      VALUE "FileVersion", "2.1.0"
+      VALUE "InternalName", "Kecks Replay Setup"
+      VALUE "LegalCopyright", "MIT License"
+      VALUE "OriginalFilename", "Kecks-Replay-Setup.exe"
+      VALUE "ProductName", "Kecks Replay"
+      VALUE "ProductVersion", "2.1.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x407, 1200
+  END
+END

@@ -1,0 +1,21 @@
+Entfernt Programm, Autostart, Verknüpfungen und die Datei im CS2-Ordner. Deine Clips bleiben.|Removes the program, autostart, shortcuts and the file in the CS2 folder. Your clips stay.|Supprime le programme, le démarrage auto, les raccourcis et le fichier dans le dossier de CS2. Tes clips restent.|Quita el programa, el inicio automático, los accesos directos y el archivo de la carpeta de CS2. Tus clips se quedan.|Usuwa program, autostart, skróty i plik w folderze CS2. Twoje klipy zostają.|Programı, otomatik başlatmayı, kısayolları ve CS2 klasöründeki dosyayı kaldırır. Kliplerin kalır.
+Einstellungen auch löschen|Delete settings too|Supprimer aussi les paramètres|Borrar también los ajustes|Usuń też ustawienia|Ayarları da sil
+Installiert nur für dein Konto, ohne Administrator.|Installs for your account only, no administrator needed.|Installe pour ton compte seulement, sans administrateur.|Se instala solo para tu cuenta, sin administrador.|Instaluje tylko dla twojego konta, bez administratora.|Yalnızca senin hesabına kurulur, yönetici gerekmez.
+Mit Windows starten|Start with Windows|Démarrer avec Windows|Iniciar con Windows|Uruchamiaj z Windows|Windows ile başlat
+Verknüpfung auf dem Desktop|Desktop shortcut|Raccourci sur le bureau|Acceso directo en el escritorio|Skrót na pulpicie|Masaüstü kısayolu
+Danach öffnen|Open afterwards|Ouvrir ensuite|Abrir después|Otwórz po instalacji|Sonra aç
+Abbrechen|Cancel|Annuler|Cancelar|Anuluj|İptal
+Entfernen|Remove|Supprimer|Quitar|Usuń|Kaldır
+Aktualisieren|Update|Mettre à jour|Actualizar|Aktualizuj|Güncelle
+Installieren|Install|Installer|Instalar|Zainstaluj|Kur
+Einen Moment|One moment|Un instant|Un momento|Chwileczkę|Bir saniye
+Entfernt|Removed|Supprimé|Quitado|Usunięto|Kaldırıldı
+Installiert|Installed|Installé|Instalado|Zainstalowano|Kuruldu
+Clip speichern|Save clip|Enregistrer un clip|Guardar clip|Zapisz klip|Klip kaydet
+Menü im Spiel|In-game menu|Menu en jeu|Menú en el juego|Menu w grze|Oyun içi menü
+Mitschnitt an und aus|Recording on and off|Enregistrement marche et arrêt|Grabación sí y no|Nagrywanie wł. i wył.|Kayıt aç ve kapat
+Foto|Photo|Photo|Foto|Zdjęcie|Fotoğraf
+Das hat nicht geklappt|That did not work|Ça n'a pas marché|No ha funcionado|Nie udało się|Olmadı
+Noch einmal|Try again|Réessayer|Otra vez|Jeszcze raz|Tekrar dene
+Schließen|Close|Fermer|Cerrar|Zamknij|Kapat
+Kecks Replay läuft noch. Bitte beenden und noch einmal versuchen.|Kecks Replay is still running. Please close it and try again.|Kecks Replay est encore ouvert. Ferme-le et réessaie.|Kecks Replay sigue abierto. Ciérralo e inténtalo otra vez.|Kecks Replay nadal działa. Zamknij go i spróbuj ponownie.|Kecks Replay hâlâ açık. Kapatıp tekrar dene.

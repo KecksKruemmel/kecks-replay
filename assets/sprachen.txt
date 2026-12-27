@@ -1,0 +1,174 @@
+Deutsch|English|Français|Español|Polski|Türkçe
+Dunkel|Dark|Sombre|Oscuro|Ciemny|Koyu
+Hell|Light|Clair|Claro|Jasny|Açık
+Keks|Cookie|Cookie|Galleta|Ciastko|Kurabiye
+Minze|Mint|Menthe|Menta|Mięta|Nane
+Himbeere|Raspberry|Framboise|Frambuesa|Malina|Ahududu
+Aussehen|Appearance|Apparence|Apariencia|Wygląd|Görünüm
+Stil|Style|Style|Estilo|Styl|Stil
+Theme|Theme|Thème|Tema|Motyw|Tema
+Sprache|Language|Langue|Idioma|Język|Dil
+Automatisch|Automatic|Automatique|Automático|Automatycznie|Otomatik
+Automatisch nimmt die Sprache von Windows|Automatic uses your Windows language|Automatique suit la langue de Windows|Automático usa el idioma de Windows|Automatycznie używa języka systemu Windows|Otomatik, Windows dilini kullanır
+Einstellungen|Settings|Paramètres|Ajustes|Ustawienia|Ayarlar
+Minimieren|Minimize|Réduire|Minimizar|Minimalizuj|Simge durumuna küçült
+Schließen|Close|Fermer|Cerrar|Zamknij|Kapat
+Beenden|Quit|Quitter|Salir|Zakończ|Çıkış
+An|On|Activé|Sí|Wł.|Açık
+Aus|Off|Désactivé|No|Wył.|Kapalı
+Ändern|Change|Modifier|Cambiar|Zmień|Değiştir
+Aufnahme|Recording|Capture|Grabación|Nagrywanie|Kayıt
+Spiele|Games|Jeux|Juegos|Gry|Oyunlar
+Spiel|Game|Jeu|Juego|Gra|Oyun
+Mikrofon|Microphone|Micro|Micrófono|Mikrofon|Mikrofon
+Mikro|Mic|Micro|Micro|Mikrofon|Mikrofon
+Im Speicher|In memory|En mémoire|En memoria|W pamięci|Bellekte
+{} von {}|{} of {}|{} sur {}|{} de {}|{} z {}|{} / {}
+Speichert|Saving|Enregistre|Guardando|Zapisuje|Kaydediyor
+Clip speichern|Save clip|Garder le clip|Guardar clip|Zapisz klip|Klibi kaydet
+Gerade läuft kein Spiel|No game is running right now|Aucun jeu n'est lancé|No hay ningún juego abierto|Żadna gra nie jest uruchomiona|Şu anda açık oyun yok
+Gerade läuft kein Spiel, es gibt nichts zu speichern|No game is running, there is nothing to save|Aucun jeu n'est lancé, il n'y a rien à enregistrer|No hay ningún juego abierto, no hay nada que guardar|Żadna gra nie jest uruchomiona, nie ma czego zapisać|Açık oyun yok, kaydedilecek bir şey yok
+ohne Datum|no date|sans date|sin fecha|bez daty|tarihsiz
+Noch keine Clips|No clips yet|Pas encore de clips|Aún no hay clips|Nie ma jeszcze klipów|Henüz klip yok
+Sie landen hier, sobald du beim Spielen einen speicherst|They show up here once you save one while playing|Ils arrivent ici dès que tu en enregistres un en jouant|Aparecen aquí en cuanto guardes uno mientras juegas|Pojawią się tutaj, gdy zapiszesz klip podczas gry|Oynarken bir klip kaydettiğinde burada görünür
+Kein Clip ausgewählt|No clip selected|Aucun clip choisi|Ningún clip elegido|Nie wybrano klipu|Klip seçilmedi
+Such dir rechts einen aus|Pick one on the right|Choisis-en un à droite|Elige uno a la derecha|Wybierz jeden po prawej|Sağdan birini seç
+Dieser Clip lässt sich nicht abspielen|This clip can't be played|Impossible de lire ce clip|Este clip no se puede reproducir|Tego klipu nie da się odtworzyć|Bu klip oynatılamıyor
+Abspielen oder Pause (Leertaste)|Play or pause (space bar)|Lecture ou pause (barre d'espace)|Reproducir o pausar (barra espaciadora)|Odtwórz lub wstrzymaj (spacja)|Oynat veya duraklat (boşluk tuşu)
+Hier soll der Clip anfangen|The clip should start here|Le clip doit commencer ici|El clip empieza aquí|Tu klip ma się zaczynać|Klip buradan başlasın
+Hier soll der Clip aufhören|The clip should end here|Le clip doit finir ici|El clip termina aquí|Tu klip ma się kończyć|Klip burada bitsin
+Schneiden|Trim|Couper|Cortar|Przytnij|Kes
+Speichert den markierten Teil als neuen Clip|Saves the marked part as a new clip|Enregistre la partie marquée comme nouveau clip|Guarda la parte marcada como un clip nuevo|Zapisuje zaznaczony fragment jako nowy klip|İşaretli bölümü yeni klip olarak kaydeder
+Hochformat|Vertical|Vertical|Vertical|Pionowo|Dikey
+Macht daraus ein Hochkant-Video für TikTok und Shorts|Turns it into a vertical video for TikTok and Shorts|En fait une vidéo verticale pour TikTok et Shorts|Lo convierte en un vídeo vertical para TikTok y Shorts|Robi z tego pionowe wideo na TikToka i Shorts|TikTok ve Shorts için dikey video yapar
+Im Ordner zeigen|Show in folder|Afficher dans le dossier|Mostrar en la carpeta|Pokaż w folderze|Klasörde göster
+Sicher?|Sure?|Sûr ?|¿Seguro?|Na pewno?|Emin misin?
+In den Papierkorb|Move to recycle bin|Mettre à la corbeille|Mover a la papelera|Przenieś do kosza|Geri dönüşüm kutusuna at
+Startet mit jedem Spiel|Starts with every game|Démarre avec chaque jeu|Empieza con cada juego|Startuje z każdą grą|Her oyunla başlar
+Speichert gute Momente allein|Saves good moments by itself|Garde seul les bons moments|Guarda solo los buenos momentos|Sam zapisuje dobre momenty|İyi anları kendisi kaydeder
+Länge|Length|Durée|Duración|Długość|Süre
+{} Sekunden|{} seconds|{} secondes|{} segundos|{} sekund|{} saniye
+Deine Stimme ist im Clip|Your voice is in the clip|Ta voix est dans le clip|Tu voz sale en el clip|Twój głos jest w klipie|Sesin klipte olur
+Deine Freunde sind im Clip|Your friends are in the clip|Tes amis sont dans le clip|Tus amigos salen en el clip|Twoi znajomi są w klipie|Arkadaşların klipte olur
+Qualität|Quality|Qualité|Calidad|Jakość|Kalite
+Alle Spiele|All games|Tous les jeux|Todos los juegos|Wszystkie gry|Tüm oyunlar
+Hier ist noch nichts|Nothing here yet|Rien ici pour l'instant|Aquí todavía no hay nada|Tu jeszcze nic nie ma|Burada henüz bir şey yok
+Klick beim Spielen auf Clip speichern|Click Save clip while playing|Clique sur Garder le clip en jouant|Pulsa Guardar clip mientras juegas|Podczas gry kliknij Zapisz klip|Oynarken Klibi kaydet'e tıkla
+Drück beim Spielen {}|Press {} while playing|Appuie sur {} en jouant|Pulsa {} mientras juegas|Podczas gry naciśnij {}|Oynarken {} tuşuna bas
+Drück beim Spielen auf CLIP|Press CLIP while playing|Appuie sur CLIP en jouant|Pulsa CLIP mientras juegas|Podczas gry naciśnij CLIP|Oynarken CLIP düğmesine bas
+Von Hand|Manual|Manuel|Manual|Ręcznie|Elle
+Bild|Picture|Image|Imagen|Obraz|Görüntü
+Auflösung|Resolution|Résolution|Resolución|Rozdzielczość|Çözünürlük
+Höher sieht schärfer aus, braucht aber mehr Platz|Higher looks sharper but needs more space|Plus haut, c'est plus net mais plus lourd|Más alta se ve más nítida, pero ocupa más|Wyższa jest ostrzejsza, ale zajmuje więcej miejsca|Yüksek olan daha nettir ama daha çok yer kaplar
+Bilder pro Sekunde|Frames per second|Images par seconde|Fotogramas por segundo|Klatki na sekundę|Saniyedeki kare
+Bilder je Sekunde|Frame rate|Images par s|Fotogramas/s|Klatki na s|Kare hızı
+60 passt für fast alles|60 is right for almost everything|60 convient presque toujours|60 va bien para casi todo|60 pasuje prawie do wszystkiego|60 neredeyse her şeye uyar
+Format|Format|Format|Formato|Format|Biçim
+H.264 läuft überall, HEVC und AV1 sind kleiner|H.264 plays everywhere, HEVC and AV1 are smaller|H.264 marche partout, HEVC et AV1 sont plus légers|H.264 funciona en todas partes, HEVC y AV1 ocupan menos|H.264 działa wszędzie, HEVC i AV1 są mniejsze|H.264 her yerde çalışır, HEVC ve AV1 daha küçüktür
+Mehr Mbit heißt weniger Matsch bei schnellen Bildern|More Mbit means less blur in fast scenes|Plus de Mbit, moins de flou quand ça bouge vite|Más Mbit, menos borrones en escenas rápidas|Więcej Mbit to mniej rozmycia w szybkich scenach|Daha çok Mbit, hızlı sahnelerde daha az bulanıklık demek
+So viel von vorher landet im Clip|How much of the past ends up in the clip|La durée passée qui entre dans le clip|Cuánto de lo anterior entra en el clip|Tyle z przeszłości trafia do klipu|Geçmişin ne kadarının klibe gireceği
+Ton|Sound|Son|Sonido|Dźwięk|Ses
+Ton beim Speichern|Sound when saving|Son du clip|Sonido al guardar|Dźwięk przy zapisie|Kaydederken ses
+Kurzes Klicken, wenn der Clip sitzt|A short click once the clip is saved|Un petit clic quand le clip est prêt|Un clic breve cuando el clip está listo|Krótkie kliknięcie, gdy klip jest zapisany|Klip kaydedilince kısa bir tık sesi
+Allgemein|General|Général|General|Ogólne|Genel
+Clip-Taste|Clip key|Touche clip|Tecla de clip|Klawisz klipu|Klip tuşu
+Esc bricht ab|Esc cancels|Échap annule|Esc cancela|Esc anuluje|Esc iptal eder
+Geht auch mitten im Spiel|Works in the middle of a game|Marche aussi en plein jeu|Funciona en plena partida|Działa też w trakcie gry|Oyunun ortasında da çalışır
+Drück eine Taste|Press a key|Appuie sur une touche|Pulsa una tecla|Naciśnij klawisz|Bir tuşa bas
+Ordner|Folder|Dossier|Carpeta|Folder|Klasör
+Gute Momente speichern sich von selbst, du musst nichts drücken.|Good moments save themselves, you don't have to press anything.|Les bons moments s'enregistrent seuls, sans rien presser.|Los buenos momentos se guardan solos, no tienes que pulsar nada.|Dobre momenty zapisują się same, nic nie musisz naciskać.|İyi anlar kendiliğinden kaydedilir, bir şeye basman gerekmez.
+Kills in CS2|Kills in CS2|Kills dans CS2|Bajas en CS2|Zabójstwa w CS2|CS2'de öldürmeler
+Kecks Replay zählt mit und speichert am Ende der Runde|Kecks Replay counts along and saves at the end of the round|Kecks Replay compte et enregistre à la fin de la manche|Kecks Replay los cuenta y guarda al final de la ronda|Kecks Replay liczy je i zapisuje na koniec rundy|Kecks Replay sayar ve raunt sonunda kaydeder
+Ab wie vielen Kills|From how many kills|À partir de combien de kills|A partir de cuántas bajas|Od ilu zabójstw|Kaç öldürmeden itibaren
+Drei oder mehr in einer Runde sind meist sehenswert|Three or more in one round are usually worth watching|Trois ou plus par manche valent souvent le coup d'œil|Tres o más en una ronda suelen merecer la pena|Trzy lub więcej w rundzie zwykle warto zobaczyć|Bir rauntta üç veya fazlası genelde izlemeye değer
+Wenn ich laut werde|When I get loud|Quand je parle fort|Cuando grito|Gdy robię się głośny|Sesim yükselince
+Schreien oder Lachen ins Mikrofon löst einen Clip aus, in jedem Spiel|Shouting or laughing into the mic triggers a clip, in every game|Crier ou rire dans le micro déclenche un clip, dans tous les jeux|Gritar o reír al micro crea un clip, en cualquier juego|Krzyk lub śmiech do mikrofonu tworzy klip, w każdej grze|Mikrofona bağırmak veya gülmek her oyunda klip oluşturur
+Noch kein Programm gesehen|No program seen yet|Aucun programme vu pour l'instant|Aún no se ha visto ningún programa|Nie widziano jeszcze żadnego programu|Henüz program görülmedi
+Einstellung nicht gespeichert: {e}|Setting not saved: {e}|Réglage non enregistré : {e}|Ajuste no guardado: {e}|Nie zapisano ustawienia: {e}|Ayar kaydedilemedi: {e}
+Fertig, der neue Clip ist da|Done, the new clip is here|Terminé, le nouveau clip est là|Listo, aquí está el nuevo clip|Gotowe, nowy klip już jest|Tamam, yeni klip hazır
+Hat nicht geklappt: {e}|That didn't work: {e}|Ça n'a pas marché : {e}|No ha funcionado: {e}|Nie udało się: {e}|Olmadı: {e}
+Pause|Pause|Pause|Pausa|Pauza|Duraklat
+Abspielen|Play|Lecture|Reproducir|Odtwórz|Oynat
+Anfang|Start|Début|Inicio|Początek|Başlangıç
+Ende|End|Fin|Final|Koniec|Bitiş
+Löschen|Delete|Supprimer|Borrar|Usuń|Sil
+Schneidet|Trimming|Découpe|Cortando|Przycina|Kesiyor
+Liegt im Papierkorb|Moved to the recycle bin|Mis à la corbeille|Está en la papelera|Jest w koszu|Geri dönüşüm kutusunda
+Ließ sich nicht löschen, der Clip wird noch benutzt|Couldn't delete it, the clip is still in use|Suppression impossible, le clip est encore utilisé|No se pudo borrar, el clip sigue en uso|Nie udało się usunąć, klip jest jeszcze używany|Silinemedi, klip hâlâ kullanılıyor
+Klick: Pause, Doppelklick: groß öffnen|Click: pause, double click: open large|Clic : pause, double clic : ouvrir en grand|Clic: pausa, doble clic: abrir en grande|Kliknięcie: pauza, podwójne: otwórz duży|Tık: duraklat, çift tık: büyük aç
+Motor startet|Recorder is starting|L'enregistreur démarre|La grabadora se está iniciando|Rejestrator się uruchamia|Kaydedici başlıyor
+Nimmt auf: {}|Recording: {}|Enregistre : {}|Grabando: {}|Nagrywa: {}|Kaydediyor: {}
+Wartet auf ein Spiel|Waiting for a game|Attend un jeu|Esperando un juego|Czeka na grę|Oyun bekleniyor
+Aufnahme ist aus|Recording is off|Enregistrement désactivé|La grabación está apagada|Nagrywanie wyłączone|Kayıt kapalı
+Nimm eine F-Taste oder etwas mit Strg oder Alt|Use an F key or something with Ctrl or Alt|Prends une touche F ou une combinaison avec Ctrl ou Alt|Usa una tecla F o algo con Ctrl o Alt|Użyj klawisza F albo czegoś z Ctrl lub Alt|Bir F tuşu ya da Ctrl veya Alt ile bir şey seç
+Nach Spiel filtern|Filter by game|Filtrer par jeu|Filtrar por juego|Filtruj według gry|Oyuna göre filtrele
+CS2 ab Kills|CS2 from kills|CS2 dès kills|CS2 desde bajas|CS2 od zabójstw|CS2 öldürme
+Taste und Ordner|Key and folder|Touche et dossier|Tecla y carpeta|Klawisz i folder|Tuş ve klasör
+Clips liegen in|Clips are in|Clips dans|Clips en|Klipy są w|Klip klasörü
+Strg |Ctrl |Ctrl |Ctrl |Ctrl |Ctrl 
+Umschalt |Shift |Maj |Mayús |Shift |Shift 
+keine|none|aucune|ninguna|brak|yok
+Die Clip-Taste gehört schon einem anderen Programm|Another program already uses the clip key|La touche clip est déjà prise par un autre programme|Otro programa ya usa la tecla de clip|Klawisz klipu jest już zajęty przez inny program|Klip tuşunu başka bir program kullanıyor
+Kecks Replay öffnen|Open Kecks Replay|Ouvrir Kecks Replay|Abrir Kecks Replay|Otwórz Kecks Replay|Kecks Replay'i aç
+Aufnahme an|Recording on|Enregistrement actif|Grabación activada|Nagrywanie włączone|Kayıt açık
+Clips im Ordner zeigen|Show clips in folder|Afficher les clips dans le dossier|Mostrar clips en la carpeta|Pokaż klipy w folderze|Klipleri klasörde göster
+Clip nicht gespeichert: {e}|Clip not saved: {e}|Clip non enregistré : {e}|Clip no guardado: {e}|Nie zapisano klipu: {e}|Klip kaydedilemedi: {e}
+noch nichts aufgenommen|nothing recorded yet|rien d'enregistré pour l'instant|aún no hay nada grabado|nic jeszcze nie nagrano|henüz bir şey kaydedilmedi
+Videoformat fehlt|video format is missing|format vidéo manquant|falta el formato de vídeo|brak formatu wideo|video biçimi eksik
+Bildaufnahme: {e}|Screen capture: {e}|Capture d'écran : {e}|Captura de pantalla: {e}|Przechwytywanie obrazu: {e}|Ekran yakalama: {e}
+Laut|Loud|Fort|Fuerte|Głośno|Gürültü
+Schnitt|Trim|Coupe|Corte|Cięcie|Kesit
+Clips|Clips|Clips|Clips|Klipy|Klipler
+{} Clip, {}|{} clip, {}|{} clip, {}|{} clip, {}|Klipy: {}, {}|{} klip, {}
+{} Clips, {}|{} clips, {}|{} clips, {}|{} clips, {}|Klipy: {}, {}|{} klip, {}
+Overlay im Spiel|In-game overlay|Overlay en jeu|Overlay en el juego|Nakładka w grze|Oyun içi katman
+Links|Left|Gauche|Izquierda|Lewo|Sol
+Rechts|Right|Droite|Derecha|Prawo|Sağ
+Clip gespeichert|Clip saved|Clip enregistré|Clip guardado|Klip zapisany|Klip kaydedildi
+Kein Clip|No clip|Pas de clip|Sin clip|Brak klipu|Klip yok
+Wird aufgenommen|Now recording|Enregistrement en cours|Se está grabando|Trwa nagrywanie|Kaydediliyor
+Tonquellen|Sound sources|Sources audio|Fuentes de sonido|Źródła dźwięku|Ses kaynakları
+Standard von Windows|Windows default|Par défaut de Windows|Predeterminado de Windows|Domyślny Windows|Windows varsayılanı
+Automatisch (Discord, TeamSpeak)|Automatic (Discord, TeamSpeak)|Automatique (Discord, TeamSpeak)|Automático (Discord, TeamSpeak)|Automatycznie (Discord, TeamSpeak)|Otomatik (Discord, TeamSpeak)
+Sprachchat|Voice chat|Chat vocal|Chat de voz|Czat głosowy|Sesli sohbet
+Nicht angeschlossen|Not connected|Non branché|No conectado|Niepodłączony|Bağlı değil
+Sucht|Searching|Recherche|Buscando|Szuka|Aranıyor
+Mitschnitt|Recording|Session|Grabación|Nagranie|Kayıt
+Mitschnitt läuft|Recording started|Session en cours|Grabación en curso|Nagrywanie trwa|Kayıt sürüyor
+Foto|Photo|Photo|Foto|Zrzut|Foto
+Foto gespeichert|Photo saved|Photo enregistrée|Foto guardada|Zrzut zapisany|Foto kaydedildi
+Das Menü geht auf, sobald ein Spiel läuft|The menu opens once a game is running|Le menu s'ouvre dès qu'un jeu est lancé|El menú se abre cuando hay un juego en marcha|Menu otworzy się, gdy działa gra|Menü bir oyun çalışınca açılır
+Clip kopiert|Clip copied|Clip copié|Clip copiado|Klip skopiowany|Klip kopyalandı
+In Discord mit Strg+V einfügen|Paste into Discord with Ctrl+V|Colle-le dans Discord avec Ctrl+V|Pégalo en Discord con Ctrl+V|Wklej na Discordzie przez Ctrl+V|Discord'a Ctrl+V ile yapıştır
+Kopiert, in Discord mit Strg+V einfügen|Copied, paste into Discord with Ctrl+V|Copié, colle-le dans Discord avec Ctrl+V|Copiado, pégalo en Discord con Ctrl+V|Skopiowano, wklej na Discordzie przez Ctrl+V|Kopyalandı, Discord'a Ctrl+V ile yapıştır
+Starten|Start|Démarrer|Iniciar|Start|Başlat
+Stopp|Stop|Stop|Parar|Stop|Durdur
+Letzter Clip|Last clip|Dernier clip|Último clip|Ostatni klip|Son klip
+Kopieren|Copy|Copier|Copiar|Kopiuj|Kopyala
+Noch keiner|None yet|Aucun|Ninguno aún|Jeszcze brak|Henüz yok
+{} im Speicher · {}p · {} fps|{} buffered · {}p · {} fps|{} en mémoire · {}p · {} fps|{} en memoria · {}p · {} fps|{} w pamięci · {}p · {} fps|{} bellekte · {}p · {} fps
+{} gehört schon einem anderen Programm|{} is already used by another program|{} est déjà pris par un autre programme|{} ya la usa otro programa|{} jest już zajęty przez inny program|{} başka bir programda kullanılıyor
+Zu lang für Discord, kürz den Clip erst|Too long for Discord, trim the clip first|Trop long pour Discord, raccourcis d'abord le clip|Demasiado largo para Discord, recorta antes el clip|Za długi na Discorda, najpierw przytnij klip|Discord için çok uzun, önce klibi kısalt
+Favorit|Favourite|Favori|Favorito|Ulubiony|Favori
+Nur Favoriten|Favourites only|Favoris uniquement|Solo favoritos|Tylko ulubione|Yalnızca favoriler
+Name für den Clip|Name for the clip|Nom du clip|Nombre del clip|Nazwa klipu|Klibin adı
+Umbenennen|Rename|Renommer|Renombrar|Zmień nazwę|Yeniden adlandır
+Diesen Namen gibt es schon|This name already exists|Ce nom existe déjà|Ese nombre ya existe|Ta nazwa już istnieje|Bu ad zaten var
+Suchen|Search|Rechercher|Buscar|Szukaj|Ara
+Nichts gefunden|Nothing found|Rien trouvé|Nada encontrado|Nic nie znaleziono|Bir şey bulunamadı
+Schreibt ganze Runden mit, bis du stoppst|Records whole rounds until you stop|Enregistre des parties entières jusqu'à l'arrêt|Graba partidas enteras hasta que pares|Nagrywa całe rundy, aż zatrzymasz|Sen durdurana kadar bütün turları kaydeder
+Menü|Menu|Menu|Menú|Menu|Menü
+Anklicken, dann die neue Taste drücken|Click, then press the new key|Clique, puis appuie sur la nouvelle touche|Haz clic y pulsa la tecla nueva|Kliknij, potem naciśnij nowy klawisz|Tıkla, sonra yeni tuşa bas
+Clips von Medal|Medal clips|Clips de Medal|Clips de Medal|Klipy z Medal|Medal klipleri
+Zeigen|Show|Afficher|Mostrar|Pokaż|Göster
+Verstecken|Hide|Masquer|Ocultar|Ukryj|Gizle
+Fehlt ein Spiel? Starte es kurz und klick es hier an.|Missing a game? Start it briefly, then click it here.|Il manque un jeu ? Lance-le puis clique dessus ici.|¿Falta un juego? Ábrelo un momento y púlsalo aquí.|Brakuje gry? Uruchom ją na chwilę i kliknij tutaj.|Oyun mu eksik? Kısaca başlat, sonra buradan tıkla.
+Heute|Today|Aujourd’hui|Hoy|Dziś|Bugün
+Gestern|Yesterday|Hier|Ayer|Wczoraj|Dün
+letzte {} s|last {} s|{} dernières s|últimos {} s|ostatnie {} s|son {} s
+Clip wird gesichert|Saving the clip|Clip en cours|Guardando el clip|Zapisuję klip|Klip kaydediliyor
+Clip wird verkleinert|Shrinking the clip|Clip en réduction|Reduciendo el clip|Zmniejszam klip|Klip küçültülüyor
+Clip gelöscht|Clip deleted|Clip supprimé|Clip borrado|Klip usunięty|Klip silindi
+jetzt|now|maintenant|ahora|teraz|şimdi
+wählen|select|choisir|elegir|wybierz|seç
+ändern|change|changer|cambiar|zmień|değiştir
