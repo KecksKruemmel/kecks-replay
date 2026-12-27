@@ -57,6 +57,7 @@ The files are not signed, so Windows may warn you the first time. Checksums are 
 
 * Voice chat recording is off by default. If you turn it on, tell your friends first.
 * If the PC crashes during a long recording in HEVC, that recording is lost. H.264 and AV1 survive up to shortly before the crash.
+* Windows 10 always draws a yellow border around captured windows. There the app records the screen and cuts out the game instead. The mouse cursor is missing from those clips, and notifications on top of the game can end up in them.
 * I only tested it on Windows 11 with an AMD card (RX 7900 XTX).
 * The app never goes online. It only listens on `127.0.0.1:12773` for CS2.
 

@@ -77,6 +77,7 @@ Ohne Installation geht es auch: [`Kecks-Replay.exe`](https://github.com/KecksKru
 
 * **Sprachchat** ist am Anfang aus. Wenn du ihn einschaltest, sag deinen Freunden vorher Bescheid, dass du sie mit aufnimmst.
 * **Mitschnitt mit HEVC:** Stürzt der PC mittendrin ab, ist diese Aufnahme weg. Mit H.264 oder AV1 bleibt sie bis kurz vor dem Absturz erhalten.
+* **Windows 10** malt um aufgenommene Fenster immer einen gelben Rand. Dort nimmt Kecks Replay deshalb den Bildschirm auf und schneidet das Spiel heraus. Der Mauszeiger fehlt dann im Clip, und Benachrichtigungen über dem Spiel können darin landen.
 * Getestet habe ich nur unter Windows 11 mit einer AMD-Karte (RX 7900 XTX).
 
 ## Datenschutz

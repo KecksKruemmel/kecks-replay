@@ -212,6 +212,9 @@ impl Stage {
             let canvas = Canvas::new(place.scale, size)?;
             let style = WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE;
             let hwnd = CreateWindowExW(style, w!("KecksReplayOverlay"), w!("Kecks Replay Overlay"), WS_POPUP, place.x, place.y, canvas.wide, canvas.high, None, None, Some(module), None)?;
+            if crate::video::SCREEN.load(std::sync::atomic::Ordering::Relaxed) {
+                let _ = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
+            }
             Ok(Self { hwnd, canvas, place })
         }
     }

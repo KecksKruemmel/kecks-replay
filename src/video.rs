@@ -12,18 +12,18 @@ use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Direct3D::Fxc::D3DCompile;
 use windows::Win32::Graphics::Direct3D::*;
 use windows::Win32::Graphics::Direct3D11::*;
-use windows::Win32::Graphics::Dwm::{DWMWA_EXTENDED_FRAME_BOUNDS, DwmGetWindowAttribute};
+use windows::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS, DwmGetWindowAttribute};
 use windows::Win32::Graphics::Dxgi::Common::*;
-use windows::Win32::Graphics::Dxgi::IDXGIDevice;
-use windows::Win32::Graphics::Gdi::ClientToScreen;
+use windows::Win32::Graphics::Dxgi::{DXGI_ERROR_ACCESS_LOST, DXGI_ERROR_WAIT_TIMEOUT, DXGI_OUTDUPL_FRAME_INFO, IDXGIDevice, IDXGIOutput1, IDXGIOutputDuplication};
+use windows::Win32::Graphics::Gdi::{ClientToScreen, HMONITOR, IntersectRect, MONITOR_DEFAULTTONEAREST, MonitorFromWindow};
 use windows::Win32::Media::MediaFoundation::*;
 use windows::Win32::System::Com::{COINIT_MULTITHREADED, CoInitializeEx, CoTaskMemFree};
 use windows::Win32::System::Threading::*;
 use windows::Win32::System::Variant::VARIANT;
 use windows::Win32::System::WinRT::Direct3D11::{CreateDirect3D11DeviceFromDXGIDevice, IDirect3DDxgiInterfaceAccess};
 use windows::Win32::System::WinRT::Graphics::Capture::IGraphicsCaptureItemInterop;
-use windows::Win32::UI::WindowsAndMessaging::{GetClientRect, IsWindow};
-use windows_core::{HSTRING, Interface, PCSTR, Result, factory, s};
+use windows::Win32::UI::WindowsAndMessaging::*;
+use windows_core::{BOOL, HSTRING, Interface, PCSTR, Result, factory, s};
 
 pub struct Options {
     pub height: u32,
@@ -75,6 +75,10 @@ impl Drop for Timer {
     }
 }
 
+fn has(name: &str) -> bool {
+    ApiInformation::IsPropertyPresent(&HSTRING::from("Windows.Graphics.Capture.GraphicsCaptureSession"), &HSTRING::from(name)).unwrap_or(false)
+}
+
 struct Capture {
     pool: Direct3D11CaptureFramePool,
     session: GraphicsCaptureSession,
@@ -92,8 +96,6 @@ impl Capture {
             let size = item.Size()?;
             let pool = Direct3D11CaptureFramePool::CreateFreeThreaded(&device, DirectXPixelFormat::B8G8R8A8UIntNormalized, 2, size)?;
             let session = pool.CreateCaptureSession(&item)?;
-            let class = HSTRING::from("Windows.Graphics.Capture.GraphicsCaptureSession");
-            let has = |name: &str| ApiInformation::IsPropertyPresent(&class, &HSTRING::from(name)).unwrap_or(false);
             session.SetIsCursorCaptureEnabled(true)?;
             if has("IsBorderRequired") {
                 let _ = session.SetIsBorderRequired(false);
@@ -139,6 +141,190 @@ impl Drop for Capture {
     fn drop(&mut self) {
         let _ = self.session.Close();
         let _ = self.pool.Close();
+    }
+}
+
+pub static SCREEN: AtomicBool = AtomicBool::new(false);
+
+struct Screen {
+    device: ID3D11Device,
+    context: ID3D11DeviceContext,
+    hwnd: HWND,
+    monitor: HMONITOR,
+    area: RECT,
+    output: Option<IDXGIOutputDuplication>,
+    again: i64,
+    clear: i64,
+    copy: Option<(ID3D11Texture2D, (i32, i32))>,
+}
+
+fn part(game: RECT, screen: RECT) -> Option<RECT> {
+    let mut r = RECT::default();
+    let hit = unsafe { IntersectRect(&mut r, &game, &screen) }.as_bool();
+    (hit && r.right - r.left > 15 && r.bottom - r.top > 15).then(|| RECT { left: r.left - screen.left, top: r.top - screen.top, right: r.right - screen.left, bottom: r.bottom - screen.top })
+}
+
+fn covered(hwnd: HWND, game: RECT) -> bool {
+    struct Search {
+        game: HWND,
+        area: RECT,
+        found: bool,
+    }
+    unsafe extern "system" fn look(h: HWND, data: LPARAM) -> BOOL {
+        unsafe {
+            let search = &mut *(data.0 as *mut Search);
+            if h == search.game {
+                return false.into();
+            }
+            let style = GetWindowLongW(h, GWL_EXSTYLE) as u32;
+            if !IsWindowVisible(h).as_bool() || IsIconic(h).as_bool() || style & WS_EX_TRANSPARENT.0 != 0 {
+                return true.into();
+            }
+            let (mut cloaked, mut place, mut both, mut class) = (0u32, RECT::default(), RECT::default(), [0u16; 32]);
+            let _ = DwmGetWindowAttribute(h, DWMWA_CLOAKED, &mut cloaked as *mut _ as *mut _, 4);
+            let n = GetClassNameW(h, &mut class) as usize;
+            let bar = String::from_utf16_lossy(&class[..n]).ends_with("TrayWnd");
+            search.found = cloaked == 0 && !bar && GetWindowRect(h, &mut place).is_ok() && IntersectRect(&mut both, &place, &search.area).as_bool();
+            (!search.found).into()
+        }
+    }
+    let mut search = Search { game: hwnd, area: game, found: false };
+    let _ = unsafe { EnumWindows(Some(look), LPARAM(&mut search as *mut _ as isize)) };
+    search.found
+}
+
+impl Screen {
+    fn new(device: &ID3D11Device, context: &ID3D11DeviceContext, hwnd: HWND) -> Result<Self> {
+        let mut new = Self { device: device.clone(), context: context.clone(), hwnd, monitor: HMONITOR::default(), area: RECT::default(), output: None, again: 0, clear: 0, copy: None };
+        new.open()?;
+        SCREEN.store(true, Relaxed);
+        Ok(new)
+    }
+
+    fn open(&mut self) -> Result<()> {
+        unsafe {
+            self.output = None;
+            self.monitor = MonitorFromWindow(self.hwnd, MONITOR_DEFAULTTONEAREST);
+            let adapter = self.device.cast::<IDXGIDevice>()?.GetAdapter()?;
+            for i in 0.. {
+                let output = adapter.EnumOutputs(i)?;
+                let desc = output.GetDesc()?;
+                if desc.Monitor != self.monitor {
+                    continue;
+                }
+                if desc.Rotation.0 > DXGI_MODE_ROTATION_IDENTITY.0 {
+                    return Err(E_NOTIMPL.into());
+                }
+                self.output = Some(output.cast::<IDXGIOutput1>()?.DuplicateOutput(&self.device)?);
+                self.area = desc.DesktopCoordinates;
+                break;
+            }
+            Ok(())
+        }
+    }
+
+    fn latest(&mut self) -> Result<Option<(ID3D11Texture2D, RECT)>> {
+        unsafe {
+            if !IsWindow(Some(self.hwnd)).as_bool() || IsIconic(self.hwnd).as_bool() {
+                return Ok(None);
+            }
+            if self.output.is_none() || MonitorFromWindow(self.hwnd, MONITOR_DEFAULTTONEAREST) != self.monitor {
+                if crate::now() < self.again {
+                    return Ok(None);
+                }
+                self.again = crate::now() + SECOND / 5;
+                if let Err(e) = self.open() {
+                    self.output = None;
+                    return if e.code() == DXGI_ERROR_ACCESS_LOST || e.code() == E_ACCESSDENIED { Ok(None) } else { Err(e) };
+                }
+            }
+            let output = self.output.clone().unwrap();
+            let (mut info, mut found) = (DXGI_OUTDUPL_FRAME_INFO::default(), None);
+            if let Err(e) = output.AcquireNextFrame(0, &mut info, &mut found) {
+                if e.code() != DXGI_ERROR_WAIT_TIMEOUT {
+                    self.output = None;
+                }
+                return Ok(None);
+            }
+            let picture = self.copy_game(&info, &found.unwrap().cast()?);
+            let _ = output.ReleaseFrame();
+            picture
+        }
+    }
+
+    fn copy_game(&mut self, info: &DXGI_OUTDUPL_FRAME_INFO, source: &ID3D11Texture2D) -> Result<Option<(ID3D11Texture2D, RECT)>> {
+        unsafe {
+            let (mut inner, mut at) = (RECT::default(), POINT::default());
+            if info.LastPresentTime == 0 || GetClientRect(self.hwnd, &mut inner).is_err() || !ClientToScreen(self.hwnd, &mut at).as_bool() {
+                return Ok(None);
+            }
+            let game = RECT { left: at.x, top: at.y, right: at.x + inner.right, bottom: at.y + inner.bottom };
+            let Some(cut) = part(game, self.area) else { return Ok(None) };
+            if GetForegroundWindow() != self.hwnd && covered(self.hwnd, game) {
+                self.clear = crate::now() + SECOND / 10;
+            }
+            if crate::now() < self.clear {
+                return Ok(None);
+            }
+            let size = (cut.right - cut.left, cut.bottom - cut.top);
+            if self.copy.as_ref().is_none_or(|c| c.1 != size) {
+                let desc = D3D11_TEXTURE2D_DESC {
+                    Width: size.0 as u32,
+                    Height: size.1 as u32,
+                    MipLevels: 1,
+                    ArraySize: 1,
+                    Format: DXGI_FORMAT_B8G8R8A8_UNORM,
+                    SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+                    Usage: D3D11_USAGE_DEFAULT,
+                    BindFlags: (D3D11_BIND_RENDER_TARGET.0 | D3D11_BIND_SHADER_RESOURCE.0) as u32,
+                    ..Default::default()
+                };
+                let mut t = None;
+                self.device.CreateTexture2D(&desc, None, Some(&mut t))?;
+                self.copy = t.map(|t| (t, size));
+            }
+            let copy = self.copy.as_ref().unwrap().0.clone();
+            let piece = D3D11_BOX { left: cut.left as u32, top: cut.top as u32, front: 0, right: cut.right as u32, bottom: cut.bottom as u32, back: 1 };
+            self.context.CopySubresourceRegion(&copy, 0, 0, 0, 0, source, 0, Some(&piece));
+            Ok(Some((copy, RECT { left: 0, top: 0, right: size.0, bottom: size.1 })))
+        }
+    }
+}
+
+impl Drop for Screen {
+    fn drop(&mut self) {
+        SCREEN.store(false, Relaxed);
+    }
+}
+
+enum Source {
+    Window(Capture),
+    Screen(Screen),
+}
+
+impl Source {
+    fn new(device: &ID3D11Device, context: &ID3D11DeviceContext, hwnd: HWND, fps: u32) -> Result<Self> {
+        if !has("IsBorderRequired") || std::env::var_os("KECKSREPLAY_SCREEN").is_some() {
+            match Screen::new(device, context, hwnd) {
+                Ok(s) => {
+                    crate::log("Aufnahme über den Bildschirm, ohne gelben Rand");
+                    return Ok(Self::Screen(s));
+                }
+                Err(e) => crate::log(&format!("Bildschirmaufnahme geht nicht, Fensteraufnahme mit Rand: {e}")),
+            }
+        }
+        Capture::new(device, hwnd, fps).map(Self::Window)
+    }
+
+    fn latest(&mut self) -> Result<Option<(ID3D11Texture2D, RECT, Option<Direct3D11CaptureFrame>)>> {
+        match self {
+            Self::Screen(s) => Ok(s.latest()?.map(|(t, cut)| (t, cut, None))),
+            Self::Window(c) => {
+                let Some(frame) = c.latest()? else { return Ok(None) };
+                let texture = unsafe { frame.Surface()?.cast::<IDirect3DDxgiInterfaceAccess>()?.GetInterface()? };
+                Ok(Some((texture, c.client(), Some(frame))))
+            }
+        }
     }
 }
 
@@ -689,7 +875,7 @@ pub fn record(hwnd: isize, screen: (i32, i32), o: &Options, target: &Target, pho
         let (device, context) = d3d()?;
         let _ = device.cast::<IDXGIDevice>()?.SetGPUThreadPriority(5);
         let size = output_size(screen, o.height);
-        let mut capture = Capture::new(&device, hwnd, o.fps)?;
+        let mut capture = Source::new(&device, &context, hwnd, o.fps)?;
         let mut converter = Converter::new(&device, &context, size, o.fps, false)?.with_mark(&device, &context, o.mark);
         let mut encoder = Encoder::new(&device, size, o)?;
         let timer = Timer::new()?;
@@ -702,9 +888,7 @@ pub fn record(hwnd: isize, screen: (i32, i32), o: &Options, target: &Target, pho
                 tick += behind / step * step;
             }
             timer.until(tick);
-            if let Some(frame) = capture.latest()? {
-                let texture: ID3D11Texture2D = frame.Surface()?.cast::<IDirect3DDxgiInterfaceAccess>()?.GetInterface()?;
-                let client = capture.client();
+            if let Some((texture, client, _frame)) = capture.latest()? {
                 if photo.wanted.swap(false, Relaxed) {
                     match grab(&device, &context, &texture, client) {
                         Ok(p) => (photo.done)(p),
@@ -773,6 +957,16 @@ mod tests {
         assert!(plain.iter().zip(&marked).enumerate().all(|(i, (a, b))| corner(i) || a.abs_diff(*b) < 3));
         let (low, high) = marked.iter().enumerate().filter(|(i, _)| corner(*i)).fold((255, 0), |(l, h), (_, v)| (l.min(*v), h.max(*v)));
         assert!(low < plain[0] - 8 && high > plain[0] + 40 && high < 215, "{low} {} {high}", plain[0]);
+    }
+
+    #[test]
+    fn cuts_the_game_out_of_the_screen() {
+        let rect = |left, top, right, bottom| RECT { left, top, right, bottom };
+        let left = rect(-1920, 0, 0, 1080);
+        assert_eq!(part(rect(-1920, 0, 0, 1080), left), Some(rect(0, 0, 1920, 1080)));
+        assert_eq!(part(rect(-2000, 100, -1000, 800), left), Some(rect(0, 100, 920, 800)));
+        assert_eq!(part(rect(0, 0, 1920, 1080), left), None);
+        assert_eq!(part(rect(-10, 0, 1920, 1080), left), None);
     }
 
     #[test]
