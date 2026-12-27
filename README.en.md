@@ -40,6 +40,7 @@ Start a game, that's it. Kecks Replay notices the game and keeps the last second
 * Watch, trim, rename and star clips in the app
 * Shrinks a clip to under 10 MB for Discord, then just paste it into the chat
 * Vertical format for Shorts and TikTok
+* Small “Kecks Replay” watermark in the top right, can be turned off in the settings
 * 12 themes and six languages, English included
 
 It finds games from Steam, Epic, Xbox, EA, Riot, GOG, Rockstar and Ubisoft, plus Minecraft, Roblox and FiveM. You can add others in the settings.

@@ -69,6 +69,7 @@ Mehr Mbit heißt weniger Matsch bei schnellen Bildern|More Mbit means less blur 
 So viel von vorher landet im Clip|How much of the past ends up in the clip|La durée passée qui entre dans le clip|Cuánto de lo anterior entra en el clip|Tyle z przeszłości trafia do klipu|Geçmişin ne kadarının klibe gireceği
 Ton|Sound|Son|Sonido|Dźwięk|Ses
 Ton beim Speichern|Sound when saving|Son du clip|Sonido al guardar|Dźwięk przy zapisie|Kaydederken ses
+Wasserzeichen|Watermark|Filigrane|Marca de agua|Znak wodny|Filigran
 Kurzes Klicken, wenn der Clip sitzt|A short click once the clip is saved|Un petit clic quand le clip est prêt|Un clic breve cuando el clip está listo|Krótkie kliknięcie, gdy klip jest zapisany|Klip kaydedilince kısa bir tık sesi
 Allgemein|General|Général|General|Ogólne|Genel
 Clip-Taste|Clip key|Touche clip|Tecla de clip|Klawisz klipu|Klip tuşu

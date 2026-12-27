@@ -9,6 +9,7 @@ use windows::Graphics::DirectX::Direct3D11::IDirect3DDevice;
 use windows::Graphics::DirectX::DirectXPixelFormat;
 use windows::Graphics::SizeInt32;
 use windows::Win32::Foundation::*;
+use windows::Win32::Graphics::Direct3D::Fxc::D3DCompile;
 use windows::Win32::Graphics::Direct3D::*;
 use windows::Win32::Graphics::Direct3D11::*;
 use windows::Win32::Graphics::Dwm::{DWMWA_EXTENDED_FRAME_BOUNDS, DwmGetWindowAttribute};
@@ -22,13 +23,14 @@ use windows::Win32::System::Variant::VARIANT;
 use windows::Win32::System::WinRT::Direct3D11::{CreateDirect3D11DeviceFromDXGIDevice, IDirect3DDxgiInterfaceAccess};
 use windows::Win32::System::WinRT::Graphics::Capture::IGraphicsCaptureItemInterop;
 use windows::Win32::UI::WindowsAndMessaging::{GetClientRect, IsWindow};
-use windows_core::{HSTRING, Interface, Result, factory};
+use windows_core::{HSTRING, Interface, PCSTR, Result, factory, s};
 
 pub struct Options {
     pub height: u32,
     pub fps: u32,
     pub bits: u32,
     pub codec: String,
+    pub mark: bool,
 }
 
 pub struct Target<'a> {
@@ -140,6 +142,123 @@ impl Drop for Capture {
     }
 }
 
+const SHADER: &str = "
+Texture2D sheet; SamplerState soft;
+struct Corner { float4 at : SV_Position; float2 uv : TEXCOORD; };
+Corner corner(uint i : SV_VertexID) { Corner c; c.uv = float2(i & 1, i >> 1); c.at = float4(c.uv.x * 2 - 1, 1 - c.uv.y * 2, 0, 1); return c; }
+float4 luma(Corner c) : SV_Target { float4 p = sheet.Sample(soft, c.uv); return float4((dot(p.rgb, float3(.2126, .7152, .0722)) * 219 + p.a * 16) / 255, 0, 0, p.a); }
+float4 chroma(Corner c) : SV_Target { float a = sheet.Sample(soft, c.uv).a; return float4(a * 128 / 255, a * 128 / 255, 0, a); }
+";
+
+struct Mark {
+    d3d: ID3D11Device,
+    context: ID3D11DeviceContext,
+    sheet: ID3D11ShaderResourceView,
+    sampler: ID3D11SamplerState,
+    blend: ID3D11BlendState,
+    corner: ID3D11VertexShader,
+    luma: ID3D11PixelShader,
+    chroma: ID3D11PixelShader,
+    size: (i32, i32),
+}
+
+fn compile(entry: PCSTR, model: PCSTR) -> Result<Vec<u8>> {
+    unsafe {
+        let mut code = None;
+        D3DCompile(SHADER.as_ptr() as *const _, SHADER.len(), None, None, None, entry, model, 0, 0, &mut code, None)?;
+        let code: ID3DBlob = code.unwrap();
+        Ok(std::slice::from_raw_parts(code.GetBufferPointer() as *const u8, code.GetBufferSize()).to_vec())
+    }
+}
+
+impl Mark {
+    fn new(d3d: &ID3D11Device, context: &ID3D11DeviceContext) -> Result<Self> {
+        let icon = eframe::icon_data::from_png_bytes(include_bytes!("../assets/zeichen.png")).map_err(|_| windows_core::Error::empty())?;
+        let pixels: Vec<u8> = icon.rgba.chunks_exact(4).flat_map(|p| [p[2], p[1], p[0]].map(|v| (v as u32 * p[3] as u32 / 255) as u8).into_iter().chain([p[3]])).collect();
+        let desc = D3D11_TEXTURE2D_DESC {
+            Width: icon.width,
+            Height: icon.height,
+            MipLevels: 0,
+            ArraySize: 1,
+            Format: DXGI_FORMAT_B8G8R8A8_UNORM,
+            SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+            Usage: D3D11_USAGE_DEFAULT,
+            BindFlags: (D3D11_BIND_RENDER_TARGET.0 | D3D11_BIND_SHADER_RESOURCE.0) as u32,
+            MiscFlags: D3D11_RESOURCE_MISC_GENERATE_MIPS.0 as u32,
+            ..Default::default()
+        };
+        let mut blend = D3D11_BLEND_DESC::default();
+        blend.RenderTarget[0] = D3D11_RENDER_TARGET_BLEND_DESC {
+            BlendEnable: true.into(),
+            SrcBlend: D3D11_BLEND_ONE,
+            DestBlend: D3D11_BLEND_INV_SRC_ALPHA,
+            BlendOp: D3D11_BLEND_OP_ADD,
+            SrcBlendAlpha: D3D11_BLEND_ONE,
+            DestBlendAlpha: D3D11_BLEND_INV_SRC_ALPHA,
+            BlendOpAlpha: D3D11_BLEND_OP_ADD,
+            RenderTargetWriteMask: D3D11_COLOR_WRITE_ENABLE_ALL.0 as u8,
+        };
+        let sampler = D3D11_SAMPLER_DESC {
+            Filter: D3D11_FILTER_MIN_MAG_MIP_LINEAR,
+            AddressU: D3D11_TEXTURE_ADDRESS_CLAMP,
+            AddressV: D3D11_TEXTURE_ADDRESS_CLAMP,
+            AddressW: D3D11_TEXTURE_ADDRESS_CLAMP,
+            MaxLOD: D3D11_FLOAT32_MAX,
+            ..Default::default()
+        };
+        unsafe {
+            let (mut texture, mut sheet, mut mix, mut soft) = (None, None, None, None);
+            d3d.CreateTexture2D(&desc, None, Some(&mut texture))?;
+            let texture: ID3D11Texture2D = texture.unwrap();
+            context.UpdateSubresource(&texture, 0, None, pixels.as_ptr() as *const _, icon.width * 4, 0);
+            d3d.CreateShaderResourceView(&texture, None, Some(&mut sheet))?;
+            let sheet = sheet.unwrap();
+            context.GenerateMips(&sheet);
+            d3d.CreateBlendState(&blend, Some(&mut mix))?;
+            d3d.CreateSamplerState(&sampler, Some(&mut soft))?;
+            let (mut corner, mut luma, mut chroma) = (None, None, None);
+            d3d.CreateVertexShader(&compile(s!("corner"), s!("vs_4_0"))?, None, Some(&mut corner))?;
+            d3d.CreatePixelShader(&compile(s!("luma"), s!("ps_4_0"))?, None, Some(&mut luma))?;
+            d3d.CreatePixelShader(&compile(s!("chroma"), s!("ps_4_0"))?, None, Some(&mut chroma))?;
+            Ok(Self {
+                d3d: d3d.clone(),
+                context: context.clone(),
+                sheet,
+                sampler: soft.unwrap(),
+                blend: mix.unwrap(),
+                corner: corner.unwrap(),
+                luma: luma.unwrap(),
+                chroma: chroma.unwrap(),
+                size: (icon.width as i32, icon.height as i32),
+            })
+        }
+    }
+
+    fn draw(&self, picture: &ID3D11Texture2D, wide: i32, at: (i32, i32)) -> Result<()> {
+        let high = wide * self.size.1 / self.size.0;
+        let c = &self.context;
+        unsafe {
+            c.IASetInputLayout(None);
+            c.IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
+            c.VSSetShader(&self.corner, None);
+            c.PSSetShaderResources(0, Some(&[Some(self.sheet.clone())]));
+            c.PSSetSamplers(0, Some(&[Some(self.sampler.clone())]));
+            c.OMSetBlendState(&self.blend, None, u32::MAX);
+            for (format, shader, part) in [(DXGI_FORMAT_R8_UNORM, &self.luma, 1.0), (DXGI_FORMAT_R8G8_UNORM, &self.chroma, 2.0)] {
+                let desc = D3D11_RENDER_TARGET_VIEW_DESC { Format: format, ViewDimension: D3D11_RTV_DIMENSION_TEXTURE2D, ..Default::default() };
+                let mut view = None;
+                self.d3d.CreateRenderTargetView(picture, Some(&desc), Some(&mut view))?;
+                c.OMSetRenderTargets(Some(&[view]), None);
+                c.RSSetViewports(Some(&[D3D11_VIEWPORT { TopLeftX: (at.0 - wide) as f32 / part, TopLeftY: at.1 as f32 / part, Width: wide as f32 / part, Height: high as f32 / part, MinDepth: 0.0, MaxDepth: 1.0 }]));
+                c.PSSetShader(shader, None);
+                c.Draw(4, 0);
+            }
+            c.OMSetRenderTargets(None, None);
+        }
+        Ok(())
+    }
+}
+
 pub struct Converter {
     video: ID3D11VideoDevice,
     context: ID3D11VideoContext1,
@@ -148,6 +267,7 @@ pub struct Converter {
     textures: Vec<(ID3D11Texture2D, ID3D11VideoProcessorOutputView)>,
     next: usize,
     size: (i32, i32),
+    mark: Option<Mark>,
 }
 
 impl Converter {
@@ -191,8 +311,15 @@ impl Converter {
                 video.CreateVideoProcessorOutputView(&t, &list, &desc, Some(&mut view))?;
                 textures.push((t, view.unwrap()));
             }
-            Ok(Self { video, context, list, processor, textures, next: 0, size: (size.0 as i32, size.1 as i32) })
+            Ok(Self { video, context, list, processor, textures, next: 0, size: (size.0 as i32, size.1 as i32), mark: None })
         }
+    }
+
+    pub fn with_mark(mut self, d3d: &ID3D11Device, context: &ID3D11DeviceContext, wanted: bool) -> Self {
+        if wanted {
+            self.mark = Mark::new(d3d, context).inspect_err(|e| crate::log(&format!("Wasserzeichen: {e}"))).ok();
+        }
+        self
     }
 
     pub fn convert(&mut self, source: &ID3D11Texture2D, slice: u32, cut: RECT) -> Result<ID3D11Texture2D> {
@@ -209,6 +336,10 @@ impl Converter {
             let mut stream = D3D11_VIDEO_PROCESSOR_STREAM { Enable: true.into(), pInputSurface: ManuallyDrop::new(input), ..Default::default() };
             let done = self.context.VideoProcessorBlt(&self.processor, view, 0, std::slice::from_ref(&stream));
             ManuallyDrop::drop(&mut stream.pInputSurface);
+            if let Some(m) = &self.mark {
+                let (w, h) = (place.right - place.left, place.bottom - place.top);
+                m.draw(texture, w / 10, (place.right - w / 100, place.top + h / 60))?;
+            }
             done.map(|_| texture.clone())
         }
     }
@@ -381,9 +512,9 @@ pub struct Tall {
 }
 
 impl Tall {
-    pub fn new(d3d: &ID3D11Device, context: &ID3D11DeviceContext, size: (i32, i32)) -> Result<Self> {
+    pub fn new(d3d: &ID3D11Device, context: &ID3D11DeviceContext, size: (i32, i32), mark: bool) -> Result<Self> {
         unsafe {
-            let base = Converter::new(d3d, context, (1080, 1920), 60, true)?;
+            let base = Converter::new(d3d, context, (1080, 1920), 60, true)?.with_mark(d3d, context, mark);
             let desc = D3D11_TEXTURE2D_DESC {
                 Width: 36,
                 Height: 64,
@@ -445,6 +576,9 @@ impl Tall {
             let mut two = [stream(input(&self.small.0, 0)?), stream(input(source, slice)?)];
             let second = b.context.VideoProcessorBlt(&b.processor, view, 0, &two);
             two.iter_mut().for_each(|s| ManuallyDrop::drop(&mut s.pInputSurface));
+            if let Some(m) = &b.mark {
+                m.draw(texture, 280, (1050, 1390))?;
+            }
             second.map(|_| texture.clone())
         }
     }
@@ -556,7 +690,7 @@ pub fn record(hwnd: isize, screen: (i32, i32), o: &Options, target: &Target, pho
         let _ = device.cast::<IDXGIDevice>()?.SetGPUThreadPriority(5);
         let size = output_size(screen, o.height);
         let mut capture = Capture::new(&device, hwnd, o.fps)?;
-        let mut converter = Converter::new(&device, &context, size, o.fps, false)?;
+        let mut converter = Converter::new(&device, &context, size, o.fps, false)?.with_mark(&device, &context, o.mark);
         let mut encoder = Encoder::new(&device, size, o)?;
         let timer = Timer::new()?;
         let step = SECOND / o.fps as i64;
@@ -595,6 +729,51 @@ pub fn record(hwnd: isize, screen: (i32, i32), o: &Options, target: &Target, pho
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    #[ignore = "braucht eine Grafikkarte"]
+    fn mark_lies_on_the_picture() {
+        let (device, context) = d3d().unwrap();
+        let size = (2560u32, 1440u32);
+        let grey = vec![110u8; (size.0 * size.1 * 4) as usize];
+        let mut desc = D3D11_TEXTURE2D_DESC {
+            Width: size.0,
+            Height: size.1,
+            MipLevels: 1,
+            ArraySize: 1,
+            Format: DXGI_FORMAT_B8G8R8A8_UNORM,
+            SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+            Usage: D3D11_USAGE_DEFAULT,
+            BindFlags: D3D11_BIND_RENDER_TARGET.0 as u32,
+            ..Default::default()
+        };
+        let data = D3D11_SUBRESOURCE_DATA { pSysMem: grey.as_ptr() as *const _, SysMemPitch: size.0 * 4, ..Default::default() };
+        let all = RECT { left: 0, top: 0, right: size.0 as i32, bottom: size.1 as i32 };
+        let mut luma = |wanted: bool| unsafe {
+            desc.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
+            (desc.Usage, desc.BindFlags, desc.CPUAccessFlags) = (D3D11_USAGE_DEFAULT, D3D11_BIND_RENDER_TARGET.0 as u32, 0);
+            let (mut source, mut copy) = (None, None);
+            device.CreateTexture2D(&desc, Some(&data), Some(&mut source)).unwrap();
+            let done = Converter::new(&device, &context, size, 60, false).unwrap().with_mark(&device, &context, wanted).convert(source.as_ref().unwrap(), 0, all).unwrap();
+            (desc.Format, desc.Usage, desc.BindFlags, desc.CPUAccessFlags) = (DXGI_FORMAT_NV12, D3D11_USAGE_STAGING, 0, D3D11_CPU_ACCESS_READ.0 as u32);
+            device.CreateTexture2D(&desc, None, Some(&mut copy)).unwrap();
+            let copy = copy.unwrap();
+            context.CopyResource(&copy, &done);
+            let mut map = D3D11_MAPPED_SUBRESOURCE::default();
+            context.Map(&copy, 0, D3D11_MAP_READ, 0, Some(&mut map)).unwrap();
+            let y: Vec<u8> = (0..size.1 as usize).flat_map(|row| std::slice::from_raw_parts((map.pData as *const u8).add(row * map.RowPitch as usize), size.0 as usize).to_vec()).collect();
+            context.Unmap(&copy, 0);
+            y
+        };
+        let (plain, marked) = (luma(false), luma(true));
+        if let Some(out) = std::env::var_os("KECKSREPLAY_ZEICHEN") {
+            std::fs::write(out, &marked).unwrap();
+        }
+        let corner = |i: usize| i % 2560 > 2560 * 7 / 8 && i / 2560 < 90;
+        assert!(plain.iter().zip(&marked).enumerate().all(|(i, (a, b))| corner(i) || a.abs_diff(*b) < 3));
+        let (low, high) = marked.iter().enumerate().filter(|(i, _)| corner(*i)).fold((255, 0), |(l, h), (_, v)| (l.min(*v), h.max(*v)));
+        assert!(low < plain[0] - 8 && high > plain[0] + 40 && high < 215, "{low} {} {high}", plain[0]);
+    }
 
     #[test]
     fn sizes() {

@@ -207,12 +207,12 @@ fn render(source: &Path, from: f64, to: f64, bits: Option<f64>, label: &str, pro
         go_to(&reader, from)?;
 
         let out = bits.map_or((1080, 1920), |b| video::output_size(size, height_for(b)));
-        let options = Options { height: out.1, fps: 60, bits: bits.unwrap_or(16e6) as u32, codec: "h264".into() };
+        let options = Options { height: out.1, fps: 60, bits: bits.unwrap_or(16e6) as u32, codec: "h264".into(), mark: false };
         let mut encoder = Encoder::new(&device, out, &options)?;
         let mut picture = if bits.is_some() {
             Shape::Plain(Converter::new(&device, &context, out, 60, true)?, RECT { left: 0, top: 0, right: size.0, bottom: size.1 })
         } else {
-            Shape::Tall(Tall::new(&device, &context, size)?)
+            Shape::Tall(Tall::new(&device, &context, size, crate::settings::Settings::read().is_ok_and(|s| s.mark))?)
         };
         let ring = Mutex::new(VideoRing { keep: i64::MAX / 2, ..Default::default() });
         let (kind, frames, dropped, stop) = (Mutex::new(None::<MediaType>), AtomicU32::new(0), AtomicU32::new(0), AtomicBool::new(false));

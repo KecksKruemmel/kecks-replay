@@ -1101,22 +1101,26 @@ impl App {
             self.changed();
         }
         p.text(pos2(x + w - 7.0, 236.0), Align2::RIGHT_CENTER, format!("{} Mbit", self.settings.mbit), thin(13.0), l.text);
-        heading(&p, pos2(x + w / 2.0, 275.0), w, "Auto-Clip");
-        if let Some(i) = self.choices(ui, pos2(x, 293.0), w, tr("CS2 ab Kills"), self.settings.min_kills as usize - 1, &["1", "2", "3", "4", "5"]) {
+        if let Some(i) = self.choices(ui, pos2(x, 258.0), w, tr("Wasserzeichen"), !self.settings.mark as usize, &[tr("An"), tr("Aus")]) {
+            self.settings.mark = i == 0;
+            self.changed();
+        }
+        heading(&p, pos2(x + w / 2.0, 312.0), w, "Auto-Clip");
+        if let Some(i) = self.choices(ui, pos2(x, 330.0), w, tr("CS2 ab Kills"), self.settings.min_kills as usize - 1, &["1", "2", "3", "4", "5"]) {
             self.settings.min_kills = i as u32 + 1;
             self.changed();
         }
-        if let Some(i) = self.choices(ui, pos2(x, 330.0), w, tr("Wenn ich laut werde"), !self.settings.auto_loud as usize, &[tr("An"), tr("Aus")]) {
+        if let Some(i) = self.choices(ui, pos2(x, 367.0), w, tr("Wenn ich laut werde"), !self.settings.auto_loud as usize, &[tr("An"), tr("Aus")]) {
             self.settings.auto_loud = i == 0;
             self.changed();
         }
-        if let Some(i) = self.choices(ui, pos2(x, 367.0), w, tr("Ton beim Speichern"), !self.settings.sound as usize, &[tr("An"), tr("Aus")]) {
+        if let Some(i) = self.choices(ui, pos2(x, 404.0), w, tr("Ton beim Speichern"), !self.settings.sound as usize, &[tr("An"), tr("Aus")]) {
             self.settings.sound = i == 0;
             self.changed();
         }
         let sides = ["links", "rechts", "aus"];
         let at = sides.iter().position(|o| *o == self.settings.overlay).unwrap_or(1);
-        if let Some(i) = self.choices(ui, pos2(x, 404.0), w, tr("Overlay im Spiel"), at, &[tr("Links"), tr("Rechts"), tr("Aus")]) {
+        if let Some(i) = self.choices(ui, pos2(x, 441.0), w, tr("Overlay im Spiel"), at, &[tr("Links"), tr("Rechts"), tr("Aus")]) {
             self.settings.overlay = sides[i].into();
             if self.settings.save().is_ok() {
                 self.dirty = None;
@@ -1128,11 +1132,11 @@ impl App {
                 self.changed();
             }
         }
-        heading(&p, pos2(x + w / 2.0, 458.0), w, tr("Taste und Ordner"));
+        heading(&p, pos2(x + w / 2.0, 495.0), w, tr("Taste und Ordner"));
         for (i, name) in ["Clip", tr("Menü"), tr("Mitschnitt"), tr("Foto")].into_iter().enumerate() {
             let on = self.capture == Some(i);
             let text = format!("{name}  {}", if on { "…".into() } else { key_name(self.settings.keys()[i]) });
-            let r = box_at(x + i as f32 * 130.0, 476.0, 123.0, 30.0);
+            let r = box_at(x + i as f32 * 130.0, 513.0, 123.0, 30.0);
             let hit = key(ui, r, ("taste", i), on, |p, r, c| {
                 spaced(&p.with_clip_rect(r.shrink(4.0)), r.center(), Align2::CENTER_CENTER, &text, 10.5, c);
             });
@@ -1142,19 +1146,19 @@ impl App {
             }
         }
         self.catch_key(ui);
-        spaced(&p, pos2(x, 528.0), Align2::LEFT_CENTER, tr("Clips liegen in"), 11.5, l.text.gamma_multiply(0.9));
-        let r = box_at(x + 162.0, 513.0, 244.0, 30.0);
+        spaced(&p, pos2(x, 565.0), Align2::LEFT_CENTER, tr("Clips liegen in"), 11.5, l.text.gamma_multiply(0.9));
+        let r = box_at(x + 162.0, 550.0, 244.0, 30.0);
         well(&p, r);
         line(&p, r.min + vec2(10.0, 6.5), &self.settings.folder.display().to_string(), 11.5, r.width() - 20.0, l.text);
-        if key_text(ui, box_at(x + 420.0, 513.0, 93.0, 30.0), tr("Ändern"), false).clicked() {
+        if key_text(ui, box_at(x + 420.0, 550.0, 93.0, 30.0), tr("Ändern"), false).clicked() {
             self.choose_folder(ui.ctx());
         }
 
-        if let Some(i) = self.choices(ui, pos2(x, 550.0), w, tr("Sprache"), self.tongue(), &["Auto", "DE", "EN", "FR", "ES", "PL", "TR"]) {
+        if let Some(i) = self.choices(ui, pos2(x, 587.0), w, tr("Sprache"), self.tongue(), &["Auto", "DE", "EN", "FR", "ES", "PL", "TR"]) {
             self.speak(i);
         }
         if shelf::medal_folder().is_some()
-            && let Some(i) = self.choices(ui, pos2(x, 587.0), w, tr("Clips von Medal"), !self.settings.medal as usize, &[tr("Zeigen"), tr("Verstecken")])
+            && let Some(i) = self.choices(ui, pos2(x, 624.0), w, tr("Clips von Medal"), !self.settings.medal as usize, &[tr("Zeigen"), tr("Verstecken")])
         {
             self.settings.medal = i == 0;
             self.changed();

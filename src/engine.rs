@@ -253,7 +253,7 @@ impl Shared {
     pub fn reload(&self) {
         let Ok(new) = Settings::read() else { return };
         let mut old = self.settings.write().unwrap();
-        let hard = (&old.ignored, old.active, old.height, old.fps, old.mbit, &old.codec) != (&new.ignored, new.active, new.height, new.fps, new.mbit, &new.codec);
+        let hard = (&old.ignored, old.active, old.height, old.fps, old.mbit, &old.codec, old.mark) != (&new.ignored, new.active, new.height, new.fps, new.mbit, &new.codec, new.mark);
         let keep = new.keep_seconds() as i64;
         *old = new;
         drop(old);
@@ -303,7 +303,7 @@ fn session(shared: &Arc<Shared>, game: &Game, greeted: &mut u32, resume: &mut u3
     std::thread::scope(|scope| {
         let (stop, s) = (&stop, &s);
         let video = scope.spawn(move || {
-            let o = video::Options { height: s.height, fps: s.fps, bits: s.mbit * 1_000_000, codec: s.codec.clone() };
+            let o = video::Options { height: s.height, fps: s.fps, bits: s.mbit * 1_000_000, codec: s.codec.clone(), mark: s.mark };
             let target = video::Target { ring: &shared.video, kind: &shared.kind, frames: &shared.frames, dropped: &shared.dropped, stop };
             let photo = video::Photo { wanted: &shared.photo, done: &|raw| shared.keep_photo(game, raw) };
             video::record(game.hwnd, screen, &o, &target, &photo)

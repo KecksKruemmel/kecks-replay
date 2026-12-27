@@ -49,6 +49,7 @@ Alle vier lassen sich ändern. Eine Karte am Rand zeigt kurz, was gespeichert wu
 * Clips ansehen, kürzen, umbenennen und mit Stern merken, direkt im Programm
 * Für Discord auf unter 10 MB rechnen, danach reicht `Strg+V` im Chat
 * Hochformat für Shorts und TikTok
+* Kleines Wasserzeichen „Kecks Replay“ oben rechts, in den Einstellungen abschaltbar
 * Alte Clips von Medal tauchen in der Liste mit auf
 * 12 Themes, sechs Sprachen: Deutsch, Englisch, Französisch, Spanisch, Polnisch, Türkisch
 
